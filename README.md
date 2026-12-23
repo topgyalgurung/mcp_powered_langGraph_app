@@ -8,7 +8,7 @@ A Python learning project that connects a LangGraph ReAct agent to two MCP serve
 - Used **`MultiServerMCPClient`** to handle different transport types and expose their tools through one interface.
 - Built the setup for a **LangGraph ReAct agent**, combining reasoning with tool use.
 - Added **conversation memory** with `InMemorySaver` and a shared thread ID to retain context across interactions within a running session.
-- Designed the project around a **CLI conversation loop** for ongoing interaction; the loop still needs to be implemented.
+- Created a **CLI conversation loop** to ask questions, display agent responses, and continue the conversation.
 
 ## MCP Servers
 
@@ -26,7 +26,7 @@ A Python learning project that connects a LangGraph ReAct agent to two MCP serve
 3. Load the available MCP tools.
 4. Create an `InMemorySaver` checkpointer and a conversation thread ID.
 5. Build the agent with `create_react_agent`.
-6. Once the CLI loop is added, send user messages to the agent with the same thread configuration so follow-up questions retain context.
+6. Send user messages through the CLI loop with the same thread configuration so follow-up questions retain context.
 
 Memory is held in the Python process and is lost when the application stops.
 
@@ -58,27 +58,37 @@ Confirm that your OpenAI account can access the model ID configured in `main.py`
 
 ## Current Status
 
-`main.py` defines the asynchronous setup function and creates the agent. It does **not yet include a CLI input loop, agent invocation, or an entry point that calls `main()`**. Running `python main.py` will therefore not start an interactive conversation.
+`main.py` includes asynchronous agent setup, an introductory response, a CLI menu, and an entry point that calls `main()`. After completing the setup above, start it with:
+
+```bash
+python main.py
+```
+
+Choose `1` to ask a question or `2` to quit.
 
 Remaining work:
 
-- Add an asynchronous startup entry point.
-- Add a loop to read user messages and display agent responses.
-- Pass the existing thread configuration to each agent invocation.
-- Support an exit command and handle connection or model errors.
+- Handle invalid menu choices and connection or model errors.
 - Verify tool calls and conversation memory in a live session.
 
 The commented Watsonx configuration is a manual alternative; automatic model fallback is not implemented.
 
 ## Example Prompts
 
-After completing the CLI loop, try:
+In the CLI, try:
 
 - “Find documentation for LangGraph checkpointing.”
 - “Search the Met Museum collection for paintings by Monet.”
 - “Tell me more about the second artwork you found.”
 
 The last prompt provides a way to check whether the agent retains the previous exchange.
+
+## Next Steps
+
+- Try adding **more MCP servers** (for example, one that connects to own data or APIs).
+- Experiment with **different LLMs** (for example, larger GPT-6 variants or open-source models).
+- Extend the CLI into a **web app** or **chat interface** to interact with the agent more naturally.
+- Explore **agent patterns** such as planning, multi-step reasoning, or chaining multiple MCP tools for more complex workflows.
 
 ## Project Files
 
